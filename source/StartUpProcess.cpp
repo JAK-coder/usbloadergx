@@ -510,6 +510,15 @@ int StartUpProcess::FinalizeExecute()
 		Settings.GameWindowMode = GAMEWINDOW_DISC;
 	}
 
+	// Reload config files after usb1 properly mount
+	SetTextf("re Loading config files\n");
+	SetTextf("\tre Loading config...%s\n", Settings.Load() ? "done" : "failed");
+	SetTextf("\tre Loading language...%s\n", Settings.LoadLanguage(Settings.language_path, CONSOLE_DEFAULT) ? "done" : "failed");
+	SetTextf("\tre Loading game settings...%s\n", GameSettings.Load(Settings.ConfigPath) ? "done" : "failed");
+	SetTextf("\tre Loading game statistics...%s\n", GameStatistics.Load(Settings.ConfigPath) ? "done" : "failed");
+	SetTextf("\tre Loading game categories...%s\n", GameCategories.Load(Settings.ConfigPath) ? "done" : "failed");
+	SetTextf("\tre Loading cached titles...%s\n", GameTitles.ReadCachedTitles(Settings.titlestxt_path) ? "done" : "failed (using default)");
+
 	LoadNewTheme();
 	gprintf("\tLoading font...%s\n", Theme::LoadFont(Settings.ConfigPath) ? "done" : "failed (using default)");
 	gprintf("\tLoading theme...%s\n", Theme::Load(Settings.theme) ? "done" : "failed (using default)");

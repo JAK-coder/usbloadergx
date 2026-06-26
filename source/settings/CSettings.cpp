@@ -43,7 +43,7 @@ CSettings Settings;
 CSettings::CSettings()
 {
 	CONF_Init();
-	strcpy(BootDevice, "sd:");
+	strcpy(BootDevice, "usb1:");
 	snprintf(ConfigPath, sizeof(ConfigPath), "%s/apps/usbloader_gx/", BootDevice);
 	this->SetDefault();
 	FirstTimeRun = true;
